@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Champions Cup — HTML-in-Canvas Tournament Bracket</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-row">
+        <h1>🏆 Champions Cup</h1>
+        <span class="badge">HTML-in-Canvas Demo</span>
+      </div>
+      <p class="hint">
+        Real HTML cards rendered <em>through</em> the canvas — interactive, animated, transformable.
+      </p>
+      <div class="controls">
+        <button id="resetBtn" class="ctrl-btn">↺ Reset</button>
+        <button id="autoBtn" class="ctrl-btn">▶ Auto-play</button>
+        <span class="divider"></span>
+        <button class="mode-btn active" data-mode="default">Default</button>
+        <button class="mode-btn" data-mode="warp">🌀 Warp</button>
+        <button class="mode-btn" data-mode="fisheye">🔍 Fisheye</button>
+        <button class="mode-btn" data-mode="dream">💫 Dream</button>
+      </div>
+    </header>
+
+    <div id="fallback" class="fallback hidden">
+      <strong>⚠️ HTML-in-Canvas API not detected</strong>
+      <p>
+        Enable in Chrome (Canary or 147+): <code>chrome://flags/#canvas-draw-element</code> and restart.
+      </p>
+      <p class="muted">Looking for <code>CanvasRenderingContext2D.drawElementImage()</code>.</p>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="bracket" layoutsubtree></canvas>
+    </div>
+
+    <footer class="footer">
+      <div class="legend">
+        <span class="dot dot-played"></span> played
+        <span class="dot dot-pending"></span> pending
+        <span class="dot dot-active"></span> ready to play
+      </div>
+      <span class="tip">
+        Click a match to play it. Hover to tilt in 3D. Switch modes to see canvas transforms applied to live HTML.
+      </span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
